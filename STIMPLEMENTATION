@@ -1,0 +1,42 @@
+ Phase 1 : Consolidation de la Base de Données (Fondations)
+  L'objectif est d'aligner la structure de stockage sur les besoins de la spécification v2.0.
+
+   1. Migration pour maintenance_areas :
+       * Ajouter les colonnes manquantes : code (unique), floor, building, zone, photo_path, is_active (booléen), display_order.
+       * Mettre à jour les catégories (énumération/liste) pour correspondre à la spec (Restauration, Loisirs, Technique, etc.).
+   2. Migration pour les Photos des Pannes :
+       * Créer une table panne_photos (id, panne_id, file_path, type: 'report' ou 'resolution', uploaded_by).
+   3. Mise à jour des Modèles Eloquent :
+       * MaintenanceArea : Ajouter les fillable, les constantes de catégories et la logique de tri par défaut.
+       * Panne : Ajouter la relation avec panne_photos.
+
+  Phase 2 : Configuration Technique (Admin & Technicien)
+  Permettre la gestion précise du référentiel avant d'entamer les opérations.
+
+   1. Amélioration du CRUD des Espaces (MaintenanceArea) :
+       * Contrôleur : Intégrer la validation des nouveaux champs (ex: code unique).
+       * Vue Formulaire : Créer un formulaire complet incluant la localisation (étage, bâtiment) et les paramètres système.
+       * Vue Liste : Afficher les badges de catégorie et l'état technique actuel avec le code couleur.
+   2. Optimisation des Types de Pannes :
+       * S'assurer que le tri par order est bien appliqué dans tous les sélecteurs de l'application.
+
+  Phase 3 : Cycle de Vie et Workflow (Cœur du Métier)
+  Appliquer les règles de gestion strictes de la v2.0.
+
+   1. Calcul Automatique de l'État de l'Espace :
+       * Modifier PanneService pour qu'à chaque signalement ou résolution, l'état de l'espace soit recalculé selon la règle de priorité : Hors service > En maintenance > Problème signalé >
+         Normal.
+   2. Règle de Clôture Obligatoire :
+       * Modifier le validateur de PanneController@resolve pour rendre le champ notes (note de clôture) obligatoire.
+       * Interdire techniquement la suppression d'une panne (vérifier qu'aucune route de suppression n'est accessible).
+   3. Gestion des Photos (Upload) :
+       * Implémenter le stockage des images lors du signalement et lors de la résolution dans le PanneService.
+
+  Phase 4 : Interface de Suivi et Tableau de Bord (Visibilité)
+
+  ┌──────────┬───────────────────────────────┬──────────────────────────────────────────────────────────────────────┐
+  │ Priorité │ Tâche                         │ Pourquoi ?                                                           │
+  ├──────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+  │ 1        │ Migrations BDD                │ Indispensable pour stocker les nouvelles données.                    │
+  │ 2        │ CRUD Espaces (Vues & Logique) │ Le technicien doit pouvoir configurer ses zones avant de travailler. │
+  │ 3        │ Validation Note de Clôture    │ Garantit la qualité de l'historique immédiatement.

@@ -1,0 +1,10 @@
+/node_modules
+/vendor
+/storage
+/bootstrap/cache
+*.exe
+*.zip
+*.sqlite
+*.log
+/.vscode
+/.idea

@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   Cloche Notifications
+   =============================== */
+#bell-container {
+  position: relative;
+}
+
+#bell-btn {
+  position: relative;
+}
+
+#bell-badge {
+  min-width: 20px;
+  min-height: 20px;
+  font-size: 0.7rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.bell-offline-dot {
+  width: 8px;
+  height: 8px;
+  background: #6c757d;
+  border-radius: 50%;
+  right: 2px;
+  bottom: 2px;
+  position: absolute;
+}
+
+.bell-offline {
+  opacity: 0.8;
+}
+
+.bell-shake {
+  animation: bell-shake 0.6s ease;
+}
+
+.badge-pulse {
+  animation: badge-pulse 0.4s ease;
+}
+
+@keyframes bell-shake {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes badge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ===============================
+   Dropdown Notifications
+   =============================== */
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 380px;
+  max-height: 480px;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.notif-dropdown.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.notif-dropdown-header {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.notif-dropdown-list {
+  overflow-y: auto;
+  max-height: 390px;
+}
+
+.notif-dropdown-footer {
+  padding: 0.65rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.notif-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.notif-item:hover {
+  background: #f8f9fa;
+}
+
+.notif-item-icon {
+  font-size: 1rem;
+  width: 18px;
+  margin-top: 2px;
+}
+
+.notif-item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.notif-item-head small {
+  white-space: nowrap;
+  color: #6c757d;
+  font-size: 0.72rem;
+}
+
+.notif-item-message {
+  color: #495057;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.notif-item.is-read {
+  background: #ffffff;
+}
+
+/* Couleurs par type */
+.notif-item.type-check-in-imminent { background: #fff0f0; }
+.notif-item.type-check-in-imminent .notif-item-icon { color: #dc3545; }
+
+.notif-item.type-nouvelle-reservation { background: #f0f4ff; }
+.notif-item.type-nouvelle-reservation .notif-item-icon { color: #0d6efd; }
+
+.notif-item.type-check-in-confirme { background: #f0fff4; }
+.notif-item.type-check-in-confirme .notif-item-icon { color: #198754; }
+
+.notif-item.type-check-out { background: #fff8f0; }
+.notif-item.type-check-out .notif-item-icon { color: #fd7e14; }
+
+.notif-item.type-annulation { background: #fff0f0; }
+.notif-item.type-annulation .notif-item-icon { color: #dc3545; }
+
+.notif-item.type-info { background: #f8f9fa; }
+.notif-item.type-info .notif-item-icon { color: #6c757d; }
+
+/* ===============================
+   Toast Notifications
+   =============================== */
+#notification-toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  width: min(380px, calc(100vw - 20px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.notification-toast {
+  pointer-events: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+  color: #1f2937;
+  background: #fff;
+  padding: 10px 12px 12px;
+  position: relative;
+  transform: translateX(110%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.notification-toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.notification-toast-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 0;
+  background: transparent;
+  color: #6c757d;
+  font-size: 1rem;
+}
+
+.notification-toast-header {
+  display: flex;
+  align-items: center;
+  font-size: 0.92rem;
+  margin-right: 14px;
+}
+
+.notification-toast-body {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.notification-toast-time {
+  color: #6b7280;
+  font-size: 0.72rem;
+}
+
+.notification-toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left;
+  background: rgba(17, 24, 39, 0.25);
+}
+
+.notification-toast.type-check-in-imminent { background: #fff0f0; border-left: 4px solid #dc3545; }
+.notification-toast.type-nouvelle-reservation { background: #f0f4ff; border-left: 4px solid #0d6efd; }
+.notification-toast.type-check-in-confirme { background: #f0fff4; border-left: 4px solid #198754; }
+.notification-toast.type-check-out { background: #fff8f0; border-left: 4px solid #fd7e14; }
+.notification-toast.type-annulation { background: #fff0f0; border-left: 4px solid #dc3545; }
+.notification-toast.type-info { background: #f8f9fa; border-left: 4px solid #6c757d; }
+
+@media (max-width: 991px) {
+  .notif-dropdown {
+    width: calc(100vw - 20px);
+    right: -10px;
+  }
+}

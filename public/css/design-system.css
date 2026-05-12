@@ -1,0 +1,362 @@
+/**
+ * Design System - Système de design unifié
+ * Ce fichier définit les tokens de design de base pour l'application
+ * Les valeurs peuvent être personnalisées via l'interface Superadmin
+ */
+
+:root {
+    /* ==========================================
+       TYPOGRAPHIE - Tailles standardisées
+       ========================================== */
+    --font-size-xs: 0.75rem;      /* 12px - Petits textes, labels */
+    --font-size-sm: 0.875rem;    /* 14px - Textes secondaires */
+    --font-size-base: 1rem;       /* 16px - Texte de base (standard) */
+    --font-size-md: 1.125rem;     /* 18px - Textes importants */
+    --font-size-lg: 1.25rem;      /* 20px - Sous-titres */
+    --font-size-xl: 1.5rem;       /* 24px - Titres h3 */
+    --font-size-2xl: 1.875rem;    /* 30px - Titres h2 */
+    --font-size-3xl: 2.25rem;     /* 36px - Titres h1 */
+    
+    /* ==========================================
+       ESPACEMENTS - Standardisés
+       ========================================== */
+    --spacing-xs: 0.25rem;        /* 4px */
+    --spacing-sm: 0.5rem;         /* 8px */
+    --spacing-md: 0.75rem;        /* 12px */
+    --spacing-base: 1rem;         /* 16px */
+    --spacing-lg: 1.5rem;         /* 24px */
+    --spacing-xl: 2rem;           /* 32px */
+    --spacing-2xl: 3rem;          /* 48px */
+    
+    /* ==========================================
+       TAILLES D'ÉLÉMENTS
+       ========================================== */
+    /* Avatars */
+    --avatar-sm: 32px;
+    --avatar-md: 40px;
+    --avatar-lg: 56px;
+    --avatar-xl: 80px;
+    
+    /* Boutons */
+    --btn-height-sm: 32px;
+    --btn-height-md: 40px;
+    --btn-height-lg: 48px;
+    
+    /* Inputs */
+    --input-height-sm: 36px;
+    --input-height-md: 42px;
+    --input-height-lg: 48px;
+    
+    /* ==========================================
+       BORDER RADIUS
+       ========================================== */
+    --radius-sm: 0.25rem;         /* 4px */
+    --radius-md: 0.5rem;          /* 8px */
+    --radius-lg: 0.75rem;         /* 12px */
+    --radius-xl: 1rem;            /* 16px */
+    
+    /* ==========================================
+       SHADOWS
+       ========================================== */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   APPLICATION DES VARIABLES AUX ÉLÉMENTS
+   ========================================== */
+
+/* Typographie */
+body {
+    font-size: var(--font-size-base, 1rem);
+}
+
+h1 { font-size: var(--font-size-3xl, 2.25rem); }
+h2 { font-size: var(--font-size-2xl, 1.875rem); }
+h3 { font-size: var(--font-size-xl, 1.5rem); }
+h4 { font-size: var(--font-size-lg, 1.25rem); }
+h5 { font-size: var(--font-size-md, 1.125rem); }
+h6 { font-size: var(--font-size-base, 1rem); }
+
+.small, small {
+    font-size: var(--font-size-sm, 0.875rem);
+}
+
+.text-xs {
+    font-size: var(--font-size-xs, 0.75rem);
+}
+
+/* Avatars */
+.avatar-sm {
+    width: var(--avatar-sm, 32px);
+    height: var(--avatar-sm, 32px);
+    font-size: calc(var(--avatar-sm, 32px) * 0.4);
+}
+
+.avatar-md {
+    width: var(--avatar-md, 40px);
+    height: var(--avatar-md, 40px);
+    font-size: calc(var(--avatar-md, 40px) * 0.4);
+}
+
+.avatar-lg {
+    width: var(--avatar-lg, 56px);
+    height: var(--avatar-lg, 56px);
+    font-size: calc(var(--avatar-lg, 56px) * 0.4);
+}
+
+.avatar-xl {
+    width: var(--avatar-xl, 80px);
+    height: var(--avatar-xl, 80px);
+    font-size: calc(var(--avatar-xl, 80px) * 0.4);
+}
+
+/* Boutons - Utilisation des variables UI Settings si disponibles */
+.btn {
+    font-size: var(--button-font-size, var(--font-size-sm, 0.875rem));
+    padding: var(--button-padding-y, 0.5rem) var(--button-padding-x, 1rem);
+    border-radius: var(--button-border-radius, 6px);
+    min-height: var(--btn-height-md, 40px);
+}
+
+.btn-sm {
+    min-height: var(--btn-height-sm, 32px);
+    font-size: var(--font-size-xs, 0.75rem);
+    padding: calc(var(--button-padding-y, 0.5rem) * 0.75) calc(var(--button-padding-x, 1rem) * 0.75);
+}
+
+.btn-lg {
+    min-height: var(--btn-height-lg, 48px);
+    font-size: var(--font-size-md, 1.125rem);
+    padding: calc(var(--button-padding-y, 0.5rem) * 1.25) calc(var(--button-padding-x, 1rem) * 1.25);
+}
+
+/* Inputs - Utilisation des variables UI Settings si disponibles */
+.form-control,
+.form-select {
+    font-size: var(--input-font-size, var(--font-size-sm, 0.875rem));
+    padding: var(--input-padding-y, 0.5rem) var(--input-padding-x, 0.75rem);
+    min-height: var(--input-height-md, 42px);
+}
+
+.form-control-sm {
+    min-height: var(--input-height-sm, 36px);
+    font-size: var(--font-size-xs, 0.75rem);
+    padding: calc(var(--input-padding-y, 0.5rem) * 0.75) calc(var(--input-padding-x, 0.75rem) * 0.75);
+}
+
+.form-control-lg {
+    min-height: var(--input-height-lg, 48px);
+    font-size: var(--font-size-md, 1.125rem);
+    padding: calc(var(--input-padding-y, 0.5rem) * 1.25) calc(var(--input-padding-x, 0.75rem) * 1.25);
+}
+
+/* Cards */
+.card {
+    border-radius: var(--radius-lg, 0.75rem);
+    padding: var(--card-padding, 1rem);
+}
+
+/* Navigation */
+.nav-link {
+    font-size: var(--nav-link-font-size, var(--font-size-sm, 0.875rem));
+    padding: var(--nav-link-padding-y, 0.6rem) var(--nav-link-padding-x, 0.875rem);
+}
+
+/* Tableaux – convention unifiée (Super Admin + reste de l'app) */
+.super-admin-table thead th,
+.app-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bs-table-bg, #f8f9fa) !important;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   CLARTÉ DES TABLEAUX – Colonnes et actions
+   ========================================== */
+
+/* Colonne Nom / première colonne texte : éviter la coupure */
+.app-table th:first-child,
+.super-admin-table th:first-child,
+.app-table .table-cell-nom,
+.super-admin-table .table-cell-nom {
+    min-width: 100px;
+}
+.app-table td:first-child,
+.super-admin-table td:first-child {
+    min-width: 80px;
+}
+.app-table .table-cell-nom td,
+.super-admin-table .table-cell-nom td {
+    min-width: 100px;
+}
+
+/* Colonne Description : largeur min, texte tronqué avec tooltip via title */
+.app-table .table-cell-desc,
+.super-admin-table .table-cell-desc {
+    min-width: 120px;
+    max-width: 280px;
+}
+.app-table .table-cell-desc .text-truncate,
+.super-admin-table .table-cell-desc .text-truncate {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+/* Colonne État / Statut : largeur stable pour les badges */
+.app-table .table-cell-state,
+.super-admin-table .table-cell-state {
+    min-width: 130px;
+    white-space: nowrap;
+}
+
+/* Colonne Actions : espace suffisant, boutons alignés et lisibles */
+.app-table .table-actions-cell,
+.super-admin-table .table-actions-cell,
+.app-table td:has(.btn-group),
+.super-admin-table td:has(.btn-group) {
+    min-width: 140px;
+    white-space: nowrap;
+}
+.app-table .btn-group-sm .btn,
+.app-table .btn-group-sm button,
+.super-admin-table .btn-group-sm .btn,
+.super-admin-table .btn-group-sm button {
+    min-width: 34px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.app-table .btn-group-sm .btn i,
+.super-admin-table .btn-group-sm .btn i {
+    font-size: 1rem;
+}
+
+/* Icônes des boutons d'action en couleur (tableaux) */
+.app-table .btn-outline-success i,
+.super-admin-table .btn-outline-success i,
+.modern-table .btn-outline-success i,
+.app-table .btn-outline-success:hover i,
+.super-admin-table .btn-outline-success:hover i,
+.modern-table .btn-outline-success:hover i {
+    color: var(--bs-success) !important;
+}
+.app-table .btn-outline-warning i,
+.super-admin-table .btn-outline-warning i,
+.modern-table .btn-outline-warning i,
+.app-table .btn-outline-warning:hover i,
+.super-admin-table .btn-outline-warning:hover i,
+.modern-table .btn-outline-warning:hover i {
+    color: var(--bs-warning) !important;
+}
+.app-table .btn-outline-info i,
+.super-admin-table .btn-outline-info i,
+.modern-table .btn-outline-info i,
+.app-table .btn-outline-info:hover i,
+.super-admin-table .btn-outline-info:hover i,
+.modern-table .btn-outline-info:hover i {
+    color: var(--bs-info) !important;
+}
+.app-table .btn-outline-danger i,
+.super-admin-table .btn-outline-danger i,
+.modern-table .btn-outline-danger i,
+.app-table .btn-outline-danger:hover i,
+.super-admin-table .btn-outline-danger:hover i,
+.modern-table .btn-outline-danger:hover i {
+    color: var(--bs-danger) !important;
+}
+.app-table .btn-outline-primary i,
+.super-admin-table .btn-outline-primary i,
+.modern-table .btn-outline-primary i,
+.app-table .btn-outline-primary:hover i,
+.super-admin-table .btn-outline-primary:hover i,
+.modern-table .btn-outline-primary:hover i {
+    color: var(--bs-primary) !important;
+}
+.app-table .btn-outline-secondary i,
+.super-admin-table .btn-outline-secondary i,
+.modern-table .btn-outline-secondary i,
+.app-table .btn-outline-secondary:hover i,
+.super-admin-table .btn-outline-secondary:hover i,
+.modern-table .btn-outline-secondary:hover i {
+    color: var(--bs-secondary) !important;
+}
+
+/* Séparateur visuel avant action destructive (ex: supprimer) */
+.app-table .table-actions-cell .btn-group + form,
+.app-table .table-actions-cell .actions-separator,
+.super-admin-table .table-actions-cell .btn-group + form,
+.super-admin-table .table-actions-cell .actions-separator {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+/* En-tête Actions avec icône pour cohérence */
+.app-table thead th:last-child,
+.super-admin-table thead th:last-child {
+    padding-right: 0.75rem;
+}
+
+/* ==========================================
+   LISIBILITÉ – Texte plus clair dans les tableaux
+   ========================================== */
+
+/* En-têtes de colonnes : texte noir et lisible */
+.app-table thead th,
+.super-admin-table thead th,
+.modern-table thead th {
+    font-weight: 600;
+    color: #000 !important;
+}
+.app-table thead th .text-muted,
+.super-admin-table thead th .text-muted,
+.modern-table thead th .text-muted {
+    color: #000 !important;
+    opacity: 0.9;
+}
+
+/* Cellules : écriture en noir */
+.app-table tbody td,
+.super-admin-table tbody td,
+.modern-table tbody td {
+    color: #000 !important;
+    font-weight: 500;
+}
+.app-table tbody td.small,
+.super-admin-table tbody td.small,
+.modern-table tbody td.small {
+    font-weight: 500;
+}
+.app-table tbody td.text-muted,
+.super-admin-table tbody td.text-muted,
+.modern-table tbody td.text-muted {
+    color: #000 !important;
+    font-weight: 500;
+}
+/* Colonne / éléments de description : noir foncé */
+.app-table .table-cell-desc,
+.super-admin-table .table-cell-desc,
+.modern-table .table-cell-desc,
+.app-table .table-cell-desc.small,
+.app-table .table-cell-desc .text-truncate,
+.super-admin-table .table-cell-desc.small,
+.super-admin-table .table-cell-desc .text-truncate,
+.modern-table .table-cell-desc.small,
+.modern-table .table-cell-desc .text-truncate {
+    color: #000 !important;
+    font-weight: 500;
+}
+.app-table tbody td strong,
+.super-admin-table tbody td strong,
+.modern-table tbody td strong {
+    font-weight: 600;
+    color: #000 !important;
+}

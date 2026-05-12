@@ -1,0 +1,30 @@
+---
+description: Méthode de débogage quand une route renvoie 404 ou erreur (ex. housekeeping/rooms, hotel/cleaning-assignments)
+globs: routes/web.php, **/Housekeeping/**/*.php, **/HotelAdmin/**/*.php
+alwaysApply: false
+---
+
+# Débogage des routes 404 / erreurs dans les zones protégées
+
+## Méthode utilisée pour housekeeping/rooms (à réutiliser)
+
+Quand une route (ex. `GET /housekeeping/rooms` ou `GET /hotel/cleaning-assignments`) renvoie 404 ou une erreur (ParseError, UniqueConstraintViolation, etc.) :
+
+1. **Créer une page de test minimale** dans la même zone :
+   - Une vue Blade simple qui étend le layout de la zone (ex. `x-app-layout`), sans appel au contrôleur ni à la BDD.
+   - Ex. `resources/views/housekeeping/test-rooms.blade.php` ou équivalent pour hotel.
+
+2. **Pointer temporairement la route vers cette vue** (closure dans `routes/web.php`) :
+   ```php
+   Route::get('/rooms', function () {
+       return view('housekeeping.test-rooms');
+   })->name('rooms.index');
+   ```
+
+3. **Vérifier l’accès** : si la page de test s’affiche, le routage et les middlewares (auth, role, hotel.access) fonctionnent ; le problème venait du contrôleur ou de la vue réelle.
+
+4. **Remettre la route sur le vrai contrôleur** une fois la cause corrigée (ex. `CleaningAssignmentService::getOrCreateTodaySession`, vue 404, etc.).
+
+## Appliqué pour l’admin hôtel
+
+- **Assignation chambres** : page de remplacement créée → `/hotel/assignations-nettoyage`, nom de route `hotel.assignations-nettoyage.index`, vue `hotel.assignations-nettoyage`. Sidebar et dashboard pointent vers cette page. L’ancienne route `/hotel/cleaning-assignments` (`hotel.cleaning-assignments.index`) reste définie pour usage futur.
